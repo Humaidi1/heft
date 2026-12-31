@@ -1,0 +1,22 @@
+{
+  "name": "heft",
+  "private": true,
+  "version": "1.0.0",
+  "description": "See what makes a PDF, PowerPoint, Word or Excel file so big, then slim it.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@fontsource-variable/archivo": "^6.0.2",
+    "fflate": "^0.8.4",
+    "pdf-lib": "^1.17.1"
+  },
+  "devDependencies": {
+    "vite": "^8.4.6"
+  }
+}

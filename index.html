@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heft: why is this file so big?</title>
+<meta name="description" content="Drop in a PDF, PowerPoint, Word or Excel file to see what takes up the space, then save a smaller copy. Nothing is uploaded.">
+<meta property="og:title" content="Heft: why is this file so big?">
+<meta property="og:description" content="See what takes up the space in a PDF, PowerPoint, Word or Excel file, then save a smaller copy. Nothing is uploaded.">
+<meta name="theme-color" content="#e7ecef">
+<link rel="icon" href="/icon.svg">
+<link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+<header>
+  <h1>Why is this file so big?</h1>
+  <div class="open">
+    <label class="button" for="file">Choose a file</label>
+    <input id="file" type="file" accept=".pdf,.pptx,.ppsx,.potx,.pptm,.docx,.docm,.dotx,.xlsx,.xlsm,.xltx">
+    <p>or drop one anywhere on this page. PDF, PowerPoint, Word and Excel. It’s opened in this tab and never uploaded.</p>
+  </div>
+</header>
+
+<main>
+  <section class="report" aria-live="polite">
+    <p class="file" id="name">Opening a sample deck…</p>
+    <p class="weight" id="weight">&nbsp;</p>
+    <p class="problem" id="problem" hidden></p>
+    <ol class="findings" id="findings"></ol>
+    <form class="slim" id="slim" hidden>
+      <fieldset>
+        <legend>Make a smaller copy for</legend>
+        <label><input type="radio" name="for" value="150" checked><span>Screens</span></label>
+        <label><input type="radio" name="for" value="220"><span>Printing</span></label>
+        <label><input type="radio" name="for" value="0"><span>Archiving</span></label>
+      </fieldset>
+      <p class="hint" id="hint"></p>
+      <button class="button" id="go">Make a smaller copy</button>
+    </form>
+    <div class="result" id="result" hidden></div>
+  </section>
+
+  <section class="map" aria-label="What takes up the space">
+    <div class="field" id="field"><div class="tiles" id="tiles"></div></div>
+    <ul class="key" id="key"></ul>
+  </section>
+</main>
+
+<footer>
+  <p>The area of each tile is the space it takes. Every byte of the file is somewhere on the map.</p>
+  <a href="https://github.com/Humaidi1/heft">Source on GitHub</a>
+</footer>
+
+<dialog id="detail" aria-labelledby="detail-name">
+  <div class="look" id="detail-look"></div>
+  <div class="facts">
+    <h2 id="detail-name"></h2>
+    <dl id="detail-facts"></dl>
+    <form method="dialog"><button class="plain">Close</button></form>
+  </div>
+</dialog>
+<div class="drop" id="drop" hidden><p>Let go to weigh it</p></div>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
