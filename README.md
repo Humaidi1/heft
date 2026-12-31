@@ -2,7 +2,7 @@
 
 **Why is this file so big?** Drop in a PDF, PowerPoint, Word or Excel file and see what takes up the space. Then save a smaller copy.
 
-**[Open it](DEMO)**. Files are opened in your browser tab and never uploaded.
+**[Open it](https://heft-gilt.vercel.app)**. Files are opened in your browser tab and never uploaded.
 
 ![A 2.3 MB deck drawn as a map, where each picture's area is the space it takes](docs/map.webp)
 
@@ -34,13 +34,13 @@ Three of those are privacy problems as much as size problems. Anyone you send th
 - Opaque PNGs become JPEGs only when that is less than 40% of the size, which in practice means photos.
 - If a step doesn't make something smaller, the original stays.
 
-It leaves alone anything it can't be sure about: CMYK pictures, transparency, animated images, video, sound, fonts, and pictures whose drawn size it can't work out. It won't rewrite signed or encrypted files. Cropped areas and chart workbooks are pointed out, not removed.
+It leaves alone anything it can't be sure about: CMYK pictures, animated images, video, sound, fonts, and pictures whose drawn size it can't work out. It won't rewrite signed or encrypted files. Cropped areas and chart workbooks are pointed out, not removed.
 
 Your original is never modified. Look through the copy before you delete anything.
 
 ## How it was tested
 
-Slimmed files were rendered with LibreOffice and Poppler next to their originals and compared page by page. The largest average difference was 1.1 levels out of 255. The PDF reader was run over 400 PDFs from a TeX installation: page counts agreed with qpdf on all of them, and the sizes always added up to the file.
+Slimmed files were rendered with LibreOffice and Poppler next to their originals and compared page by page. The worst page differed by about 1 level in 255 on average. The PDF reader was run over 400 PDFs from a TeX installation: page counts agreed with qpdf on all of them, and the sizes always added up to the file.
 
 I haven't tested against files from every program that writes PDFs. If heft gets one wrong, [open an issue](https://github.com/Humaidi1/heft/issues) and say what made it.
 
